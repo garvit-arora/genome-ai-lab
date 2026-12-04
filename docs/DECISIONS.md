@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0051 — Keep documentation pushes from restarting the Free preview (2026-12-05)
+
+Status: accepted for the deployment record only.
+
+The Free service rebuilds its ephemeral Relate graph after each restart, and the first hosted cold start took several minutes before readiness passed. Use Render's documented `[skip render]` commit phrase for documentation-only status updates so the live process is not restarted needlessly. Code or configuration changes must still trigger normal build and deployment verification. This does not address Free sleep, data durability or scheduler reliability.
+
 ## ADR-0050 — Include embedded legacy migrations in the Render Go build context (2026-12-05)
 
 Status: accepted; hosted image rebuild pending.

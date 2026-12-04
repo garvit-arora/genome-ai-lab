@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Hosted preview acceptance boundary (2026-12-05)
+
+HTTP 200 from `/api/health/live` proves the public Next process responds. HTTP 200 from `/api/health/ready` with `backend=true` and `graph=true` proves the Go and Python health endpoints responded at probe time. Neither response proves Firebase sign-in, provider inference, Drive upload, exact hourly execution or scientific validity. An unauthenticated dashboard request must redirect to login; a real signed-in browser test remains a separate acceptance check.
+
 ## Render Go image input contract (2026-12-05)
 
 The Go stage of `Dockerfile.render` must include `go.mod`, `go.sum`, `cmd`, `internal`, and `migrations` before compiling the backend and Drive helpers. `internal/db` embeds SQL from `migrations`; omitting the module fails at compile time even when the running Mongo backend never connects to PostgreSQL. The generated binaries are runtime artifacts, while `migrations` is only a build input for this preview.

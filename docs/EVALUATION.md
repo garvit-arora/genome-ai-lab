@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## First hosted response (2026-12-05)
+
+Owner-supplied Render logs showed successful image export and service deployment after the Dockerfile correction. Direct HTTP probes of the supplied hostname returned 200 for live health, landing, login, news, sources and research routes. Readiness first returned 503 with `backend=true, graph=false`; runtime logs showed Mongo-backed graph replay progress through 5,500 versions. A later readiness probe returned 200 with both backend and graph true. An unauthenticated `/dashboard` HEAD request redirected 307 to `/login`. Backend runtime logs showed one early graph projection cycle incomplete during replay and a bounded archive cycle with `archived=0`, `failed=0`, `blocked_by_budget=true`. These are hosted HTTP and log observations, not an authenticated workflow or scientific result. No hosted AI answer, Drive upload, exact hourly scheduler run, full graph version count, memory peak or cold-restart repeatability has been measured.
+
 ## First Render Docker build failure and local correction (2026-12-05)
 
 The owner-provided Render log shows `go build` failed because `github.com/ailab/researchos/migrations` was absent from the Go build stage; other concurrent stages were canceled. After adding the missing copy directive, targeted Go command/ingestion tests passed and a local `GOOS=linux CGO_ENABLED=0 go build -trimpath -o .local/render-backend-linux ./cmd/backend` emitted a 15,677,649-byte binary. A Dockerfile/package-presence check passed. CI now builds the exact `go-build` Docker stage, but that job has not run yet. Fix commit `b9418c6` was pushed to `main`. The full Docker image was not built locally because the daemon is unavailable, and no later Render build result is yet known. A direct public `/api/health/live` probe timed out after 20 seconds; the web tool could not access the URL. No scientific outcome was measured.

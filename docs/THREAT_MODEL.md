@@ -1,5 +1,9 @@
 # Threat model
 
+## Hosted Free recovery observation (2026-12-05)
+
+The first observed public health probe passed before the graph completed replay. Public landing pages can therefore look available while graph-backed chat is not. Use ready health for operational alerting and do not expose an empty graph as completed research. Initial runtime logs reported a graph projection retry while replay was in progress; eventual 200 readiness does not prove the outbox has fully reconciled. The archive scheduler hit its configured rolling budget and uploaded nothing in that run. A Free instance restart can repeat this long degraded window.
+
 ## Exposed provider key during deployment debugging (2026-12-05)
 
 The user's IDE context exposed a Groq key to the conversation while showing the Render build error. Treat that credential as compromised: revoke it at the provider and replace the Render secret. The value must not be repeated in source, documentation, build arguments or logs. This incident does not establish that the key was committed to Git. Docker image correction adds only the embedded SQL migration source to the build stage; no secret file is copied by the Dockerfile or tracked.
