@@ -59,6 +59,13 @@ jobs:
         run: python -m unittest discover -s scientific/graph_service -p 'test_*.py' -v
       - name: Test document-ingest safety paths
         run: python -m unittest discover -s scientific/document_ingest -p 'test_*.py' -v
+  render-go-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact Render Go stage
+        run: docker build --target go-build -f Dockerfile.render .
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 15

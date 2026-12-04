@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0050 — Include embedded legacy migrations in the Render Go build context (2026-12-05)
+
+Status: accepted; hosted image rebuild pending.
+
+The Mongo backend imports ingestion code that still compiles the legacy PostgreSQL store, whose database package embeds the `migrations` module. The Render Go stage must copy that module even though the hosted backend does not open PostgreSQL. Remove it only after dependency separation is completed and tested. A successful local Go build does not prove the Docker build context contains every imported module.
+
 ## ADR-0049 — Enable bounded raw Drive archive in the Free preview (2026-12-05)
 
 Status: configured; hosted verification pending.

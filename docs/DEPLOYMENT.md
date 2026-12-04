@@ -1,5 +1,7 @@
 # Deployment gate and service plan
 
+The first Render build failed because its Go stage omitted the imported `migrations` package. `Dockerfile.render` now includes it; wait for a new build from the corrected revision before treating the supplied URL as live. A build log showing Next routes or installed Python packages is not deployment success when a concurrent stage fails.
+
 Run `python scripts/release_preflight.py` from the repository root before a public release. It is an offline, read-only **necessary-condition** check; a pass is not a security review or a live deployment test. It never prints credentials or Git remote URLs. A nonzero exit means the full product must not be advertised as production ready.
 
 ## Free Render preview topology (prepared, not deployed)

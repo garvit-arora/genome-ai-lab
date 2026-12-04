@@ -1,5 +1,9 @@
 # Threat model
 
+## Exposed provider key during deployment debugging (2026-12-05)
+
+The user's IDE context exposed a Groq key to the conversation while showing the Render build error. Treat that credential as compromised: revoke it at the provider and replace the Render secret. The value must not be repeated in source, documentation, build arguments or logs. This incident does not establish that the key was committed to Git. Docker image correction adds only the embedded SQL migration source to the build stage; no secret file is copied by the Dockerfile or tracked.
+
 ## Drive-enabled Free preview boundary (2026-12-05)
 
 The Render process will hold developer-owned Drive OAuth credentials with access limited by the issued scope and app-owned folder configuration. Enter them only through Render secrets; do not pass them as Docker build args or place them in `.env` committed to Git. A local refresh and folder metadata check established current access, but hosted secret injection, outbound egress, quota, upload verification and token rotation remain to be observed. The existing archive helper bounds downloads and verifies remote hashes; raw PDFs remain untrusted and must not be parsed in this non-VM container. The previous checkpoint's `ARCHIVE_ENABLED=false` statement describes its earlier Blueprint revision; the current Blueprint enables archival and fails startup when secrets are missing.

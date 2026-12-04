@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## First Render Docker build failure and local correction (2026-12-05)
+
+The owner-provided Render log shows `go build` failed because `github.com/ailab/researchos/migrations` was absent from the Go build stage; other concurrent stages were canceled. After adding the missing copy directive, targeted Go command/ingestion tests passed and a local `GOOS=linux CGO_ENABLED=0 go build -trimpath -o .local/render-backend-linux ./cmd/backend` emitted a 15,677,649-byte binary. A Dockerfile/package-presence check passed. CI now builds the exact `go-build` Docker stage, but that job has not run yet. The full Docker image was not built locally because the daemon is unavailable, and no later Render build result is yet known. The web URL and health endpoints were inaccessible through the available web probe. No scientific outcome was measured.
+
 ## Git and Drive preview follow-up (2026-12-05)
 
 The initial source commit `fac32b134c4bfa349904af652b7821a72aa5347b` was pushed to `main` and confirmed by remote head lookup. A local read-only `go run ./cmd/drive-check` refreshed the configured OAuth token and inspected the app-owned archive folder as writable; it did not upload a PDF. The Blueprint now requests the four Drive values as secrets and enables bounded raw archival. These observations supersede the preceding checkpoint's “no GitHub push” and `ARCHIVE_ENABLED=false` state. Render build, memory fit, hosted login/chat/archive and sustained scheduling have not been measured. No scientific paper or verified claim was produced.

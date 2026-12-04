@@ -1,5 +1,11 @@
 # Engineering status
 
+## Checkpoint 48 — Render Go image build correction (2026-12-05)
+
+- The owner supplied `https://genome-ai-lab.onrender.com` and the first Render Docker build log. The image failed in its Go stage because `Dockerfile.render` copied `cmd` and `internal` but omitted the imported `migrations` package; the Next build and Python dependency install shown in the log were canceled after that failure. This is a build failure, not a running deployment. The public URL and health endpoints were not accessible through the available web probe. No hosted readiness, login, chat, archive or scheduled intake is verified.
+- Added `COPY migrations ./migrations` to the Go stage and a CI job that builds that exact Docker stage. Targeted `go test -count=1 ./cmd/backend ./cmd/drive-put ./cmd/drive-get ./internal/ingestion` passed. A Linux/CGO-disabled backend binary built locally and exists in the ignored `.local` directory. A static check confirmed the Dockerfile copies the embedded migrations package. The new CI job has not run yet. Docker daemon is unavailable here, so the complete image and Free memory fit remain untested.
+- The IDE context exposed a Groq API key. Its value was not copied into source, logs or documents. Owner must revoke/rotate it at Groq and replace the Render secret. Next: push this Dockerfile revision, let Render rebuild, then inspect the full build result and `/api/health/live` and `/api/health/ready`. Verify hosted Firebase auth and a bounded catalog/chat/archive smoke only after readiness; keep indexing disabled without VM isolation.
+
 ## Checkpoint 47 — GitHub source push and Drive-enabled Free Blueprint (2026-12-05)
 
 - Committed and pushed the existing repository plus the Free preview package to `garvit-arora/genome-ai-lab` `main` at `fac32b134c4bfa349904af652b7821a72aa5347b`; `git ls-remote` confirmed that head. The ignored `.env`, local graph, caches and dependencies were not staged. The local `gh` CLI token is invalid, but Git push succeeded through the credential manager. No Render deployment or assigned service URL has been observed. GitHub being connected to Render in the owner's account does not itself grant this agent access to Render; the Render integration is still unconfirmed.
