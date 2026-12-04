@@ -1,0 +1,53 @@
+# Single-container Free preview. One instance hosts the public Next.js site
+# and loopback Go + Python/Relate services. Free sleep/restarts and no durable
+# disk mean this does not guarantee continuous or production operation.
+services:
+  - type: web
+    name: genome-ai-lab
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: researchos
+      - key: RESEARCH_TENANT_ID
+        value: 9fb42839-3314-422f-8b99-7165d274889c
+      - key: BACKEND_READ_TOKEN
+        generateValue: true
+      - key: GRAPH_WRITE_TOKEN
+        generateValue: true
+      - key: LAB_SESSION_SECRET
+        generateValue: true
+      - key: LAB_ENV
+        value: prod
+      - key: ARCHIVE_ENABLED
+        value: "false"
+      - key: INDEX_ENABLED
+        value: "false"
+      - key: RESEARCH_AUTO_INTAKE_ENABLED
+        value: "true"
+      - key: CHAT_PROVIDER
+        value: groq
+      - key: GROQ_ACCOUNT_TIER
+        value: free
+      - key: GROQ_CHAT_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_FIREBASE_API_KEY
+        value: AIzaSyBE3xBX1-K_N4HwUnmSaTiXzm6coernz9w
+      - key: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+        value: reachgpt-68833.firebaseapp.com
+      - key: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+        value: reachgpt-68833
+      - key: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+        value: reachgpt-68833.firebasestorage.app
+      - key: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+        value: "1047831424867"
+      - key: NEXT_PUBLIC_FIREBASE_APP_ID
+        value: "1:1047831424867:web:825923d4775d96b9dd6d56"
+      - key: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+        value: G-SQHE9PQM15

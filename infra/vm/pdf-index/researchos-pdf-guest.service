@@ -1,0 +1,30 @@
+[Unit]
+Description=ResearchOS one-shot PDF parser guest
+After=multi-user.target
+
+[Service]
+Type=oneshot
+User=pdfparser
+Group=pdfparser
+WorkingDirectory=/opt/researchos
+Environment=PYTHONPATH=/opt/researchos
+ExecStart=/usr/bin/python3 -m scientific.document_ingest.vm_guest
+StandardInput=tty
+StandardOutput=tty
+StandardError=null
+TTYPath=/dev/ttyS0
+TimeoutStartSec=120
+MemoryMax=768M
+TasksMax=32
+CPUQuota=100%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=no
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

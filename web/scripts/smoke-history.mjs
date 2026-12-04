@@ -1,0 +1,32 @@
+import { chromium } from "playwright-core";
+import { readFileSync } from "node:fs";
+import { createHmac } from "node:crypto";
+const env = readFileSync(new URL("../.env.local", import.meta.url), "utf8").replace(/^\uFEFF/, "");
+const secret = env.match(/^LAB_SESSION_SECRET=(.+)$/m)?.[1]?.trim();
+if (!secret) throw new Error("test session secret missing");
+const base = "http://127.0.0.1:3000";
+const expires = String(Math.floor(Date.now() / 1000) + 3600);
+const identity = Buffer.from("chat-smoke").toString("base64url");
+const mac = createHmac("sha256", secret).update(`${expires}.${identity}`).digest("base64url");
+const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: true, args: ["--no-sandbox"] });
+try {
+  const page = await browser.newPage();
+  const errors = []; const network = []; page.on("pageerror", error => errors.push(error.message)); page.on("response", response => { if (response.url().includes("/api/chat-history")) network.push(response.status()); });
+  await page.context().addCookies([{ name: "genome_session_v2", value: `${expires}.${identity}.${mac}`, url: base, httpOnly: true, sameSite: "Strict" }]);
+  const chats = await (await page.request.get(`${base}/api/chat-history`)).json();
+  const first = chats.chats?.[0];
+  const detail = first ? await (await page.request.get(`${base}/api/chat-history?conversation_id=${first.conversation_id}`)).json() : null;
+  const other = await browser.newPage();
+  const otherIdentity = Buffer.from("another-user").toString("base64url");
+  const otherMac = createHmac("sha256", secret).update(`${expires}.${otherIdentity}`).digest("base64url");
+  await other.context().addCookies([{ name: "genome_session_v2", value: `${expires}.${otherIdentity}.${otherMac}`, url: base, httpOnly: true, sameSite: "Strict" }]);
+  const crossUserStatus = first ? (await other.request.get(`${base}/api/chat-history?conversation_id=${first.conversation_id}`)).status() : 0;
+  if (crossUserStatus !== 404) throw new Error(`cross-user history read returned ${crossUserStatus}`);
+  await page.goto(`${base}/dashboard/interaction`);
+  await page.getByRole("button", { name: "Chat history" }).click();
+  await page.locator(".interaction-history > button").first().click();
+  await page.waitForTimeout(1000);
+  const messages = await page.locator(".interaction-message").count();
+  if (messages !== (detail?.turns?.length || 0) * 2 || errors.length) throw new Error(`stored chat render mismatch: ${messages} messages, ${errors.length} errors`);
+  process.stdout.write(JSON.stringify({ chats: chats.chats?.length, turns: detail?.turns?.length, messages, cross_user: crossUserStatus, historyError: await page.getByText("History is unavailable.").count() }) + "\n");
+} finally { await browser.close(); }

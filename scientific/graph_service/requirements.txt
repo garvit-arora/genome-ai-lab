@@ -1,0 +1,5 @@
+relate-db==1.5.0
+fastapi==0.165.1
+uvicorn==0.55.0
+litellm==1.80.16
+pymongo==4.20.1

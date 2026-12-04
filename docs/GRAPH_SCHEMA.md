@@ -1,0 +1,11 @@
+# Relate scientific graph contract
+
+Relate v1.5.0 is the persistent local graph target. The official Python client, basic Cypher, transactions and read-only CLI were exercised against `graph.rl`; vector/full-text index capability has not yet been validated. No fallback graph may masquerade as Relate.
+
+Candidate node types: PublicationVersion, SourceSpan, ClaimVersion, Hypothesis, Method, Equation, Assumption, DatasetVersion, CodeRevision, ExperimentContract, Run, MetricObservation, Evidence, Failure, Boundary, ModelCapability. Each has tenant ID, immutable external ID, schema version, observed timestamp and provenance reference. Factual edges (CITES, ASSERTS, DEPENDS_ON, TESTS, SUPPORTS, CONTRADICTS, FAILED_UNDER, DERIVED_FROM) require source span or immutable run evidence, source version and verification status. A hypothesis edge cannot become verified through retrieval or model output.
+
+Projection keys are stable across replays: tenant + entity type + entity ID + version; edge keys additionally include relationship type, source ID and target ID. Outbox event ID deduplicates writes. Contradictory edges coexist. Deletion is a tombstone/version event, never silent historical erasure. Mongo remains authoritative for contracts, budgets, leases and permissions.
+
+Retrieval must return node/edge IDs, versions, provenance, status and query method. Combine lexical, vector and traversal results only after live Relate capability checks; mandatory context closure is enforced by the Scientific Context Compiler. Search rank is not a truth score.
+
+Acceptance: persisted graph survives restart, replay is idempotent, a real publication span resolves to a claim, retrieval carries provenance, contradictory evidence remains visible, and graph output affects a documented context or research decision. Current state: persistent `graph.rl` contains Source, `metadata_only` PublicationVersion and `source_text_observed` SourceSpan nodes; `OBSERVED_IN` and `HAS_SPAN` edges are projected from Mongo outboxes. Read-only retrieval can confirm exact span hashes and version links, and graph output gates compiled context. At the last measured snapshot there were 101 versions and 50 spans, with a metadata backlog. Scientific claims, evidence, contradictions, graph indexes, vector hybrid retrieval and end-to-end claim acceptance remain incomplete.

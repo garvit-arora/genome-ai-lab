@@ -1,0 +1,15 @@
+.env
+.local/
+graph.rl
+graph.rl.*
+__pycache__/
+*.pyc
+api.exe
+*.test
+coverage.out
+
+.next/
+node_modules/
+next-env.d.ts
+.env.local
+*.tsbuildinfo

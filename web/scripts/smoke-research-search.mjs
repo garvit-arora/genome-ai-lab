@@ -1,0 +1,44 @@
+import { chromium } from "playwright-core";
+import { readFileSync } from "node:fs";
+import { createHmac } from "node:crypto";
+
+const env = readFileSync(new URL("../.env.local", import.meta.url), "utf8").replace(/^\uFEFF/, "");
+const secret = env.match(/^LAB_SESSION_SECRET=(.+)$/m)?.[1]?.trim();
+if (!secret) throw new Error("test session secret missing");
+const base = process.env.SMOKE_BASE_URL || "http://127.0.0.1:3000";
+const expires = String(Math.floor(Date.now() / 1000) + 3600);
+const identity = Buffer.from("research-search-smoke").toString("base64url");
+const mac = createHmac("sha256", secret).update(`${expires}.${identity}`).digest("base64url");
+const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: true, args: ["--no-sandbox", "--disable-gpu"] });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.context().addCookies([{ name: "genome_session_v2", value: `${expires}.${identity}.${mac}`, url: base, httpOnly: true, sameSite: "Strict" }]);
+  await page.goto(`${base}/dashboard/files?q=attention`);
+  await page.locator(".file-search-note").waitFor();
+  const fileRows = await page.locator(".file-row:not(.file-head)").count();
+  if (fileRows < 1) throw new Error("concept search returned no catalog papers");
+  const searchMode = await page.locator(".file-search-note").innerText();
+  await page.goto(`${base}/dashboard/news?view=newspaper`);
+  await page.getByText("The Research Register").waitFor();
+  if (await page.locator(".research-newspaper .newspaper-grid article").count() < 1) throw new Error("newspaper has no source records");
+  await page.screenshot({ path: "../.local/newspaper-vintage-review.png", fullPage: true });
+  await page.goto(`${base}/dashboard/interaction`);
+  const widths = await page.evaluate(() => ({ chat: document.querySelector(".interaction").getBoundingClientRect().width, pane: document.querySelector(".dashboard-main").getBoundingClientRect().width }));
+  if (widths.chat < widths.pane * .8) throw new Error("chat remains centered and narrow");
+  await page.getByLabel("Your question").fill("latest papers");
+  await page.getByRole("button", { name: "Send" }).click();
+  await page.locator(".interaction-message.assistant .interaction-markdown").first().waitFor();
+  const latest = await page.locator(".interaction-message.assistant").first().innerText();
+  if (!latest.includes("Latest catalog papers by recorded release date") || !latest.includes("released")) throw new Error("latest papers lack release-date answer");
+  if (await page.locator(".interaction-sources").count() !== 1) throw new Error("paper sources disclosure missing");
+  await page.getByLabel("Your question").fill("What about the first one?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await page.locator(".interaction-message.assistant").nth(1).locator(".interaction-markdown").waitFor({ timeout: 40000 });
+  if (await page.locator(".interaction-message.assistant").nth(1).locator(".interaction-sources li").count() !== 1) throw new Error("paper follow-up did not retain exact prior source ID");
+  await page.getByLabel("Your question").fill("Explain dynamic programming simply");
+  await page.getByRole("button", { name: "Send" }).click();
+  await page.locator(".interaction-message.assistant").nth(2).locator(".interaction-markdown").waitFor({ timeout: 40000 });
+  if (await page.locator(".interaction-message.assistant").nth(2).locator(".interaction-sources").count()) throw new Error("generic answer forced paper sources");
+  if (await page.locator(".source-folder").count()) throw new Error("folder UI still present");
+  process.stdout.write(JSON.stringify({ fileRows, searchMode, latestSources: 1, followupSources: 1, genericSources: 0, chatWidth: Math.round(widths.chat) }) + "\n");
+} finally { await browser.close(); }

@@ -1,0 +1,53 @@
+FROM golang:1.26-bookworm AS go-build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd ./cmd
+COPY internal ./internal
+RUN CGO_ENABLED=0 go build -trimpath -o /out/research-backend ./cmd/backend && \
+    CGO_ENABLED=0 go build -trimpath -o /out/drive-put ./cmd/drive-put && \
+    CGO_ENABLED=0 go build -trimpath -o /out/drive-get ./cmd/drive-get
+
+FROM node:22-bookworm-slim AS web-build
+WORKDIR /src/web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web ./
+# Public Firebase client identifiers are embedded by Next at build time.
+ARG NEXT_PUBLIC_FIREBASE_API_KEY
+ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID
+ARG NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+ARG NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+ARG NEXT_PUBLIC_FIREBASE_APP_ID
+ARG NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+ENV NEXT_PUBLIC_FIREBASE_API_KEY=$NEXT_PUBLIC_FIREBASE_API_KEY \
+    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=$NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN \
+    NEXT_PUBLIC_FIREBASE_PROJECT_ID=$NEXT_PUBLIC_FIREBASE_PROJECT_ID \
+    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=$NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET \
+    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=$NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID \
+    NEXT_PUBLIC_FIREBASE_APP_ID=$NEXT_PUBLIC_FIREBASE_APP_ID \
+    NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=$NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+RUN npm run build && npm prune --omit=dev
+
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libatomic1 && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --uid 10001 --create-home research
+COPY scientific/document_ingest/requirements.txt /tmp/document-requirements.txt
+COPY scientific/graph_service/requirements.txt /tmp/graph-requirements.txt
+RUN pip install --no-cache-dir -r /tmp/document-requirements.txt -r /tmp/graph-requirements.txt
+COPY --from=web-build /usr/local/bin/node /usr/local/bin/node
+COPY --from=web-build /src/web /app/web
+COPY --from=go-build /out/research-backend /app/research-backend
+COPY --from=go-build /out/drive-put /app/drive-put
+COPY --from=go-build /out/drive-get /app/drive-get
+COPY scientific /app/scientific
+COPY scripts/render_start.py /app/scripts/render_start.py
+RUN mkdir -p /app/.local && chown -R research:research /app/.local
+USER research
+ENV PYTHONUNBUFFERED=1 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
+    NODE_OPTIONS=--max-old-space-size=192 \
+    RESEARCHOS_DRIVE_PUT=/app/drive-put RESEARCHOS_DRIVE_GET=/app/drive-get
+CMD ["python", "-m", "scripts.render_start"]

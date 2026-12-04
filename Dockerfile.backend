@@ -1,0 +1,24 @@
+FROM golang:1.26-bookworm AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd ./cmd
+COPY internal ./internal
+RUN CGO_ENABLED=0 go build -trimpath -o /out/research-backend ./cmd/backend && \
+    CGO_ENABLED=0 go build -trimpath -o /out/drive-put ./cmd/drive-put && \
+    CGO_ENABLED=0 go build -trimpath -o /out/drive-get ./cmd/drive-get
+
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+COPY scientific/document_ingest/requirements.txt /tmp/document-requirements.txt
+RUN pip install --no-cache-dir -r /tmp/document-requirements.txt && \
+    useradd --uid 10001 --create-home research
+COPY --from=build /out/research-backend /app/research-backend
+COPY --from=build /out/drive-put /app/drive-put
+COPY --from=build /out/drive-get /app/drive-get
+COPY scientific ./scientific
+RUN mkdir /app/.local && chown -R research:research /app/.local
+USER research
+ENV RESEARCHOS_DRIVE_PUT=/app/drive-put
+ENV RESEARCHOS_DRIVE_GET=/app/drive-get
+CMD ["/app/research-backend"]

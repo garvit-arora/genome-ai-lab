@@ -1,0 +1,13 @@
+.env
+.env.*
+.local
+.git
+docs
+*.rl
+node_modules
+__pycache__
+web/node_modules
+web/.next
+web/.env
+web/.env.*
+web/tsconfig.tsbuildinfo
