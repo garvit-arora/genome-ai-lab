@@ -2,7 +2,7 @@
 
 ## First Render Docker build failure and local correction (2026-12-05)
 
-The owner-provided Render log shows `go build` failed because `github.com/ailab/researchos/migrations` was absent from the Go build stage; other concurrent stages were canceled. After adding the missing copy directive, targeted Go command/ingestion tests passed and a local `GOOS=linux CGO_ENABLED=0 go build -trimpath -o .local/render-backend-linux ./cmd/backend` emitted a 15,677,649-byte binary. A Dockerfile/package-presence check passed. CI now builds the exact `go-build` Docker stage, but that job has not run yet. The full Docker image was not built locally because the daemon is unavailable, and no later Render build result is yet known. The web URL and health endpoints were inaccessible through the available web probe. No scientific outcome was measured.
+The owner-provided Render log shows `go build` failed because `github.com/ailab/researchos/migrations` was absent from the Go build stage; other concurrent stages were canceled. After adding the missing copy directive, targeted Go command/ingestion tests passed and a local `GOOS=linux CGO_ENABLED=0 go build -trimpath -o .local/render-backend-linux ./cmd/backend` emitted a 15,677,649-byte binary. A Dockerfile/package-presence check passed. CI now builds the exact `go-build` Docker stage, but that job has not run yet. Fix commit `b9418c6` was pushed to `main`. The full Docker image was not built locally because the daemon is unavailable, and no later Render build result is yet known. A direct public `/api/health/live` probe timed out after 20 seconds; the web tool could not access the URL. No scientific outcome was measured.
 
 ## Git and Drive preview follow-up (2026-12-05)
 
