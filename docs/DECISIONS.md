@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0049 — Enable bounded raw Drive archive in the Free preview (2026-12-05)
+
+Status: configured; hosted verification pending.
+
+The existing app-owned Drive OAuth configuration passed a local read-only refresh and writable-folder metadata check. Enable the bounded raw-PDF archive cycle in the single-service Blueprint and request all four values as Render secrets. The backend fails closed when any value is absent. Keep untrusted PDF extraction disabled without hardware VM isolation. Raw archival does not make a paper content-ready, produce research or guarantee retention; verify a hosted upload before claiming the archive works there.
+
 ## ADR-0047 — Bundle a recoverable preview within one Free Render instance (2026-12-05)
 
 Status: preview implementation; hosted acceptance pending.

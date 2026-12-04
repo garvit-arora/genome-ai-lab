@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Render archive secret contract (2026-12-05)
+
+`render.yaml` requires `MONGODB_URI`, `GROQ_API_KEY`, `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`, `GOOGLE_DRIVE_REFRESH_TOKEN`, and `GOOGLE_DRIVE_FOLDER_ID` as Render secret inputs. None are embedded in the image or Git. `ARCHIVE_ENABLED=true` invokes the existing bounded raw-PDF scheduler; if the four Drive values or the archive helper are absent, Go exits before serving. `INDEX_ENABLED=false` remains mandatory without VM isolation. This contract does not establish a hosted upload, PDF text indexing or manuscript generation.
+
 ## Free preview process and recovery contract (2026-12-05)
 
 The Render web service uses one public Next.js listener on `$PORT`; Go listens only on `127.0.0.1:18084` and Python/Relate only on `127.0.0.1:8090`. The supervisor injects `RESEARCH_API_TOKEN` from the same server-only `BACKEND_READ_TOKEN` and never sends it to the browser. Public non-loopback requests pass only if the Host matches the exact HTTPS `PUBLIC_SITE_ORIGIN` or Render-assigned external hostname. `/api/health/live` reports the web process; `/api/health/ready` returns 200 only when both Mongo-backed Go and Relate graph are ready, otherwise 503 with per-component booleans. A cold start may serve the landing page before graph readiness.

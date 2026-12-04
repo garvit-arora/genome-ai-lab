@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Git and Drive preview follow-up (2026-12-05)
+
+The initial source commit `fac32b134c4bfa349904af652b7821a72aa5347b` was pushed to `main` and confirmed by remote head lookup. A local read-only `go run ./cmd/drive-check` refreshed the configured OAuth token and inspected the app-owned archive folder as writable; it did not upload a PDF. The Blueprint now requests the four Drive values as secrets and enables bounded raw archival. These observations supersede the preceding checkpoint's “no GitHub push” and `ARCHIVE_ENABLED=false` state. Render build, memory fit, hosted login/chat/archive and sustained scheduling have not been measured. No scientific paper or verified claim was produced.
+
 ## Free Render preparation and real review/graph integration (2026-12-05)
 
 The local read-only Atlas test of the Mongo API returned 14 timeline days and 50 recent review tasks. Review migration dry-run found 7,063 missing tasks; first row-at-a-time write timed out after 3,572 durable inserts, bounded bulk retry inserted 3,491, and final dry-run found zero missing. Atlas `dbStats` before backfill showed 4.48 MiB storage plus 3.27 MiB indexes; no post-backfill storage total was measured. A disposable Relate replay from live read-only Mongo completed 7,063 catalog versions and 50 source spans in 158.7 seconds after switching to 100-version transactions. The prior per-record replay was interrupted after more than three minutes and is not a pass. The disposable store was removed by its temporary-directory context. These are engineering integration observations, not independent scientific evidence.

@@ -1,5 +1,9 @@
 # Threat model
 
+## Drive-enabled Free preview boundary (2026-12-05)
+
+The Render process will hold developer-owned Drive OAuth credentials with access limited by the issued scope and app-owned folder configuration. Enter them only through Render secrets; do not pass them as Docker build args or place them in `.env` committed to Git. A local refresh and folder metadata check established current access, but hosted secret injection, outbound egress, quota, upload verification and token rotation remain to be observed. The existing archive helper bounds downloads and verifies remote hashes; raw PDFs remain untrusted and must not be parsed in this non-VM container. The previous checkpoint's `ARCHIVE_ENABLED=false` statement describes its earlier Blueprint revision; the current Blueprint enables archival and fails startup when secrets are missing.
+
 ## Free preview exposure and rebuild risks (2026-12-05)
 
 The one-service bundle keeps Go and graph ports on loopback but exposes the Next.js site publicly once deployed. Exact Host matching prevents accidental arbitrary-host access; it does not replace Firebase auth, CSRF/origin checks, per-route authorization or provider quotas. Generated Go, graph and session tokens remain server-only; public Firebase identifiers are intentionally embedded at build time. The Mongo AI attempt gate limits obvious free-provider abuse but is conservative, can count failed attempts and does not constitute an atomic global money ledger. Do not put credentials in Docker build args or tracked files.
