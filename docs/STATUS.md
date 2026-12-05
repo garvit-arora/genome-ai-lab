@@ -1,5 +1,9 @@
 # Engineering status
 
+## Checkpoint 57 — Project video linked (2026-12-05)
+
+- Added the owner-supplied YouTube URL to the README: `https://youtu.be/UkeXwGhJWvw`. The URL is supplied by the owner; YouTube could not be reached from this environment, so playback, content and duration are unverified. The 1–2-minute submission duration gate still requires a manual check. No runtime code or graph data changed.
+
 ## Checkpoint 56 — Submission checklist audit (2026-12-05)
 
 - Anonymous GitHub checks returned HTTP 200 for the repository, GitHub API and raw README; the API reported `private=false` on `main`. Anonymous download of `data/research-graph.rl` returned HTTP 200 and 57,344 bytes. The README now states Relate's single-file mode, why it fits, actual Python/FastAPI integration, and clone/install/read-only query commands without Mongo, Firebase or paid credentials. Corrected stale deployment/review-queue wording and branded the heading Genome AI Labs.

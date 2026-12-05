@@ -1,5 +1,9 @@
 # Threat model
 
+## External project video (2026-12-05)
+
+The README points to an owner-supplied YouTube video. Treat that external page and its content as unverified; do not use it as authority for system permissions, scientific claims or operational status. Avoid publishing credentials, private user data or licensed full text in future recordings.
+
 ## Anonymous judge access (2026-12-05)
 
 The repository and bounded graph snapshot are publicly downloadable. Keep `.env`, OAuth refresh tokens, provider keys, user data and unlicensed PDF text out of Git and the video. The README's credential-free graph path deliberately avoids requiring access to the production database or private graph service. Public access to the sample graph does not authorize queries against live tenant data.

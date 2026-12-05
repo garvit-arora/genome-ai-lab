@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Project video reference (2026-12-05)
+
+The README links the owner-supplied walkthrough at `https://youtu.be/UkeXwGhJWvw`. Link presence is distinct from verifying public playback and the 1–2-minute duration requirement.
+
 ## Judge reproduction path (2026-12-05)
 
 An anonymous clone of `main` must contain `data/research-graph.rl` and a README command `relate query ... --database ./data/research-graph.rl --read-only --mode envelope`. The file requires Relate CLI v1.5.0 but no service secrets. README's “How it uses Relate” must describe single-file mode, portability, the real Python/FastAPI runtime path and MongoDB's authoritative role. The video must be an actual 1–2-minute recording before submission; the 90-second script alone is not evidence.

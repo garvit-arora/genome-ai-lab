@@ -1,5 +1,9 @@
 # Architectural decisions
 
+## ADR-0059 — Link the owner-supplied project video (2026-12-05)
+
+Status: documentation update. Put the direct YouTube link near the top of the README so judges can find it alongside the clone-and-query path. Do not imply that duration or playback was verified when YouTube is inaccessible from the working environment.
+
 ## ADR-0058 — Make the committed graph independently inspectable (2026-12-05)
 
 Status: accepted for submission readiness.

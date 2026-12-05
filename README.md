@@ -2,6 +2,10 @@
 
 This repository implements part of the research operating system defined in [SPEC.md](SPEC.md). The 2026-12-03 architecture override sets MongoDB as authoritative operational storage, RelateDB as the mandatory scientific graph, and Google Drive as the preferred artifact archive. Relate runs in **single-file mode** at `graph.rl` locally and `/app/.local/graph.rl` in the Render container; the Render file is ephemeral and rebuilt from MongoDB after a cold start. The PostgreSQL bootstrap below is retained only as a legacy migration source; the deployed Go backend uses MongoDB. Model and worker output remains untrusted input. See [docs/STATUS.md](docs/STATUS.md) for exact capabilities and gaps.
 
+## Project video
+
+[Watch the project walkthrough](https://youtu.be/UkeXwGhJWvw).
+
 ## How it uses Relate
 
 Relate stores publication versions, sources and provenance-linked source spans as a graph for bounded research context and read-only queries. We chose **single-file mode** because one `.rl` file keeps those relationships portable and easy to inspect; MongoDB remains authoritative, and the hosted graph is rebuilt from it after a cold start.
