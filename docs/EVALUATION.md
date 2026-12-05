@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Relate mode documentation check (2026-12-05)
+
+`graph.rl` in the local workspace was inspected as a file, not a directory; `scripts/render_start.py` configures `/app/.local/graph.rl`. The READMEs now call this single-file mode and explicitly distinguish Render's ephemeral file from persistent graph storage. No graph mutation or runtime benchmark was performed for this documentation edit.
+
 ## Dashboard and AI availability correction (2026-12-05)
 
 The live site readiness probe was first 503 (`backend=true`, `graph=false`) and later 200 (`backend=true`, `graph=true`) during the owner's reported dashboard/chat failures. A read-only Atlas handler test measured summary at 417 ms and returned 4,995 publications and 7,069 versions; it also passed 14-day timeline and 50-item review checks. This local timing does not prove the cause of Render's intermittent 3-second request failure. Targeted Go discovery tests and vet, 18 Python graph tests, Next typecheck and production build, and Firebase auth tests passed after raising the private read deadline and adding sanitized diagnostics. Groq tests assert low reasoning effort and a 2,048-token completion cap; they mock the provider and are not a live Groq answer. Revision `0f370ee` was pushed; readiness temporarily returned 503 during the graph rebuild, then 200 with both components true. The owner's “Hi” request during the degraded interval received an AI-unavailable fallback. No authenticated post-readiness AI reply or dashboard count has yet been observed.

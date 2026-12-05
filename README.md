@@ -1,6 +1,6 @@
 # Autonomous Scientific Research OS
 
-This repository implements part of the research operating system defined in [SPEC.md](SPEC.md). The 2026-12-03 architecture override sets MongoDB as authoritative operational storage, RelateDB as the mandatory scientific graph, and Google Drive as the preferred artifact archive. The working discovery API below still uses PostgreSQL and is a **legacy migration source**, not the accepted target deployment. Model and worker output remains untrusted input. See [docs/STATUS.md](docs/STATUS.md) for exact capabilities and gaps.
+This repository implements part of the research operating system defined in [SPEC.md](SPEC.md). The 2026-12-03 architecture override sets MongoDB as authoritative operational storage, RelateDB as the mandatory scientific graph, and Google Drive as the preferred artifact archive. Relate runs in **single-file mode** at `graph.rl` locally and `/app/.local/graph.rl` in the Render container; the Render file is ephemeral and rebuilt from MongoDB after a cold start. The working discovery API below still uses PostgreSQL and is a **legacy migration source**, not the accepted target deployment. Model and worker output remains untrusted input. See [docs/STATUS.md](docs/STATUS.md) for exact capabilities and gaps.
 
 ## Legacy discovery bootstrap (migration source)
 

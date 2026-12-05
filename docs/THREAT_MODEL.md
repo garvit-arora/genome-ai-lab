@@ -1,5 +1,9 @@
 # Threat model
 
+## Single-file graph durability clarification (2026-12-05)
+
+Single-file mode does not make the Render Free graph durable. Restarts can remove the file and require Mongo replay. Never rely on the local `.rl` file as the sole source of scientific provenance or verified evidence.
+
 ## Hosted failure diagnostics and model output limits (2026-12-05)
 
 Operational logs must not contain Mongo URIs, bearer tokens, Groq keys, user questions, catalog search text, provider exception messages or source passages. New diagnostics report only static route path, HTTP status, exception class and bounded provider failure category. The 12-second Go read deadline can tie up a Next worker longer on Atlas trouble; it does not bypass auth or change backend read permissions. The larger Groq completion cap increases possible free-tier token use per admitted call, while the existing Mongo daily attempt gate remains. Confirm account tier and rotate the exposed key before hosted model tests; never infer paid authorization from key presence.

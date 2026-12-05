@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0053 — Describe the current Relate mode as a single file (2026-12-05)
+
+Status: documentation clarification.
+
+The observed local Relate store is one `graph.rl` file and the Render configuration points to the same file mode under `/app/.local`. Describe the implementation as single-file mode in project submissions and READMEs. This does not imply the Render file is persistent; MongoDB remains authoritative and the graph is rebuilt after cold starts.
+
 ## ADR-0052 — Bound slow hosted reads and expose safe provider failure categories (2026-12-05)
 
 Status: implemented; hosted acceptance pending.

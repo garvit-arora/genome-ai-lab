@@ -1,5 +1,9 @@
 # Engineering status
 
+## Checkpoint 51 — Relate storage mode clarified (2026-12-05)
+
+- Confirmed the local `graph.rl` is a single file, and the Render startup script sets `/app/.local/graph.rl`. Updated the root and graph-service READMEs to state **single-file mode** explicitly. Render's file remains ephemeral and is replayed from MongoDB; this edit adds no durability or graph feature. Verification was a filesystem type check and configuration read; no runtime test was needed for this documentation correction. Next deployment and research tasks remain in Checkpoint 50.
+
 ## Checkpoint 50 — Dashboard timeout and AI failure visibility (2026-12-05)
 
 - The owner reported intermittent “Dashboard data unavailable. Check the Go API.” and “AI is unavailable.” Public readiness initially returned 503 with `backend=true, graph=false`, then recovered to 200 with both true. This confirms another graph-unavailable interval, but not its trigger; Render Free sleep/restart is plausible, not proven. The dashboard's `readObject`/`readList` callers had a fixed 3-second timeout and silently returned null on any response failure. A real read-only local Atlas summary check returned 4,995 publications and 7,069 versions in 417 ms; timeline/review checks passed. These results do not measure Render's request latency. Public catalog pages had previously returned real items.

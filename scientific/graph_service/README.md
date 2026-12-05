@@ -1,6 +1,6 @@
 # Relate graph service
 
-This service uses the official `relate-db==1.5.0` Python package and ignored persistent `graph.rl`. It contains projected real Mongo observations and one indexed paper's source spans. Catalog observations remain `metadata_only`; source spans remain `source_text_observed`. Neither becomes verified evidence through projection.
+This service uses the official `relate-db==1.5.0` Python package in **single-file mode**. Local `graph.rl` is an ignored file. The Render preview uses `/app/.local/graph.rl`, which is ephemeral and rebuilt from MongoDB on cold start. The graph contains projected real Mongo observations and indexed source spans. Catalog observations remain `metadata_only`; source spans remain `source_text_observed`. Neither becomes verified evidence through projection.
 
 ## Setup and tests (Windows)
 

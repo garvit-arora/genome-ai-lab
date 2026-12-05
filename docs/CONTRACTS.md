@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Relate storage mode (2026-12-05)
+
+`RELATE_PATH` names a single `.rl` file (`graph.rl` locally, `/app/.local/graph.rl` on Render). It is a derived read model; the Render filesystem is ephemeral, and startup replay from tenant-scoped Mongo records is required before graph readiness is reported.
+
 ## Hosted read and model diagnostic contract (2026-12-05)
 
 `readObject` and `readList` enforce a 12-second private Go API deadline, return null on non-2xx/invalid response and log only the route path without query plus HTTP status or exception class. The client still receives a truthful unavailable state rather than fabricated catalog data. `/api/interaction` remains session and origin gated; its private graph chat call has a 30-second deadline and logs only path and safe failure category. Groq dispatch is allowed only for the configured free-tier account and approved GPT-OSS model IDs, with low reasoning effort and a 2,048-token completion cap. A provider failure yields no invented model answer.
