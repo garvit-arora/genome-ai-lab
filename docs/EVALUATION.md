@@ -2,7 +2,7 @@
 
 ## Public submission audit (2026-12-05)
 
-Unauthenticated requests to the GitHub repository, API and raw README returned 200; the API reported `private=false` and default branch `main`. The committed `.rl` downloaded anonymously with 57,344 bytes. Relate v1.5.0 returned bounded real paper/source rows from that file. `python -m unittest scientific.graph_service.test_store scientific.graph_service.test_app -v` passed three tests using real Relate, including projection replay and an authenticated FastAPI graph read. `git diff --check` passed. A 90-second script was written, but no video was recorded or duration measured. A clean-clone test of the newly edited README is pending push.
+Unauthenticated requests to the GitHub repository, API and raw README returned 200; the API reported `private=false` and default branch `main`. The committed `.rl` downloaded anonymously with 57,344 bytes. Relate v1.5.0 returned bounded real paper/source rows from that file. `python -m unittest scientific.graph_service.test_store scientific.graph_service.test_app -v` passed three tests using real Relate, including projection replay and an authenticated FastAPI graph read. `git diff --check` passed. A clean anonymous clone of pushed commit `8e572cf` with credential prompting disabled succeeded; the exact README read-only query, run from that clone, exited 0 and returned ten real publication/source rows. A 90-second script was written, but no video was recorded or duration measured.
 
 ## Research graph artifact rename (2026-12-05)
 
