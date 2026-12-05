@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Research graph artifact rename (2026-12-05)
+
+The committed Relate snapshot and exporter were renamed without changing graph content. A read-only query at `data/research-graph.rl` returned 12 `OBSERVED_IN` relationships; SHA-256 matched the prior file (`AA732C5775F6B51C49E8FCD80703ED44AC5DDA988DEB52A77831BB731962D47F`). The old path is absent, Python exporter compilation and Git whitespace check passed. No graph writes, model calls, hosted deployment or scientific tests were involved.
+
 ## Relate rationale copy edit (2026-12-05)
 
 The README mode rationale was changed to describe portability and inspection without “demo.” This was a documentation edit only; no Relate query, graph write, deployment or scientific test was run.

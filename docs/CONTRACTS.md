@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Current repository Relate path (2026-12-05)
+
+The committed, read-only graph artifact is now `data/research-graph.rl`; the former `data/demo-graph.rl` path no longer exists in the current tree. `scripts/build_research_graph.py` creates a new metadata-only snapshot at that path by default and refuses to overwrite an existing target. Earlier path references below document historical checkpoints.
+
 ## Public Relate rationale (2026-12-05)
 
 The mode rationale may say a single `.rl` file makes graph relationships portable and inspectable. It must continue to say MongoDB is authoritative and the hosted file is rebuilt after a cold start.

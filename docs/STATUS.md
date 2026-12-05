@@ -1,5 +1,10 @@
 # Engineering status
 
+## Checkpoint 55 — Research graph artifact rename (2026-12-05)
+
+- Renamed the committed metadata-only Relate file from `data/demo-graph.rl` to `data/research-graph.rl` and the exporter to `scripts/build_research_graph.py` at the owner's request. Updated root/subsystem README links and read-only query, and changed the exporter's default path. The stored graph contents and its separation from the live Render graph did not change. Historical checkpoints below retain the prior filename as a record of what existed then.
+- Verification: read-only Relate query at the new path returned 12 `OBSERVED_IN` relationships; SHA-256 stayed `AA732C5775F6B51C49E8FCD80703ED44AC5DDA988DEB52A77831BB731962D47F`, confirming unchanged graph bytes. Python exporter compilation and Git whitespace check passed. The old graph path is absent. Next tasks remain in Checkpoint 50.
+
 ## Checkpoint 54 — Public Relate rationale wording (2026-12-05)
 
 - Removed “demo” from the README's “How it uses Relate” mode rationale at the owner's request. The section now states that a single `.rl` file keeps provenance relationships portable and inspectable, while MongoDB remains authoritative and the hosted graph is rebuilt after a cold start. The committed bounded judging artifact and its exact scope remain separately documented; no runtime code or data changed. Verification: Git whitespace check.

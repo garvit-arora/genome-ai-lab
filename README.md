@@ -6,15 +6,15 @@ This repository implements part of the research operating system defined in [SPE
 
 Relate stores publication versions, sources and provenance-linked source spans as a graph for bounded research context and read-only queries. We chose **single-file mode** because one `.rl` file keeps those relationships portable and easy to inspect; MongoDB remains authoritative, and the hosted graph is rebuilt from it after a cold start.
 
-## Saved Relate graph for judges
+## Saved Relate graph
 
-The repository includes [data/demo-graph.rl](data/demo-graph.rl), a **single-file Relate snapshot** with 12 real publication-version metadata nodes, six source nodes and their `OBSERVED_IN` relationships. It contains no PDF text, user records, credentials, verified scientific claims or experiment results. Query it without a running service:
+The repository includes [data/research-graph.rl](data/research-graph.rl), a **single-file Relate snapshot** with 12 real publication-version metadata nodes, six source nodes and their `OBSERVED_IN` relationships. It contains no PDF text, user records, credentials, verified scientific claims or experiment results. Query it without a running service:
 
 ```sh
-relate query "MATCH (p:PublicationVersion)-[:OBSERVED_IN]->(s:Source) RETURN p.title AS title, s.slug AS source ORDER BY title LIMIT 10" --database ./data/demo-graph.rl --read-only --mode envelope
+relate query "MATCH (p:PublicationVersion)-[:OBSERVED_IN]->(s:Source) RETURN p.title AS title, s.slug AS source ORDER BY title LIMIT 10" --database ./data/research-graph.rl --read-only --mode envelope
 ```
 
-The production/local `graph.rl` is gitignored; the Render graph is ephemeral and rebuilt from authoritative MongoDB state. To create a **new** metadata-only demo snapshot from an existing local graph, run `python -m scripts.build_demo_graph --source graph.rl --target data/new-demo.rl`. The exporter refuses to overwrite an existing target.
+The production/local `graph.rl` is gitignored; the Render graph is ephemeral and rebuilt from authoritative MongoDB state. To create a **new** metadata-only snapshot from an existing local graph, run `python -m scripts.build_research_graph --source graph.rl --target data/new-research-graph.rl`. The exporter refuses to overwrite an existing target.
 
 ## Legacy discovery bootstrap (migration source)
 

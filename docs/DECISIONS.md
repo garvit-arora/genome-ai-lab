@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0057 — Use a neutral name for the committed graph snapshot (2026-12-05)
+
+Status: accepted; filename only.
+
+Name the repository artifact `data/research-graph.rl` and its exporter `scripts/build_research_graph.py`. Keep the documented scope precise: it is a bounded metadata-only snapshot, separate from the runtime graph rebuilt from MongoDB. Renaming does not alter the single-file storage mode or production durability.
+
 ## ADR-0056 — Describe the storage choice by its operational role (2026-12-05)
 
 Status: wording clarification.

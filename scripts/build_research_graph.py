@@ -1,4 +1,4 @@
-"""Export bounded public catalog metadata to a standalone Relate demo file.
+"""Export bounded public catalog metadata to a standalone Relate file.
 
 The production graph remains ignored. This deliberately excludes SourceSpan
 text, user state, and all operational credentials.
@@ -17,9 +17,9 @@ from scientific.graph_service.store import GraphStore, PublicationObservation
 
 def build(source: Path, target: Path) -> tuple[int, int]:
     if not source.is_file() or source.resolve() == target.resolve() or target.exists():
-        raise ValueError("source must exist and demo target must be new")
+        raise ValueError("source must exist and target must be new")
     if target.suffix != ".rl" or not target.parent.is_dir():
-        raise ValueError("demo target must be a .rl file in an existing directory")
+        raise ValueError("target must be a .rl file in an existing directory")
 
     selected: list[PublicationObservation] = []
     source_db = relate.connect(str(source), read_only=True)
@@ -41,11 +41,11 @@ def build(source: Path, target: Path) -> tuple[int, int]:
             for row in rows:
                 record = row.data()
                 if record.pop("status") != "metadata_only":
-                    raise ValueError("demo export found a non-metadata node")
+                    raise ValueError("export found a non-metadata node")
                 if any(not isinstance(value, str) or not value for value in record.values()):
-                    raise ValueError("demo export found incomplete metadata")
+                    raise ValueError("export found incomplete metadata")
                 if any(urlparse(record[key]).scheme != "https" for key in ("canonical_url", "source_url")):
-                    raise ValueError("demo export found non-HTTPS provenance")
+                    raise ValueError("export found non-HTTPS provenance")
                 selected.append(PublicationObservation(**record))
     finally:
         source_db.close()
@@ -57,7 +57,7 @@ def build(source: Path, target: Path) -> tuple[int, int]:
         graph.project_observation(item)
     tenant = selected[0].tenant_id
     if any(item.tenant_id != tenant for item in selected) or graph.count_versions(tenant) != len(selected):
-        raise ValueError("demo graph verification failed")
+        raise ValueError("graph verification failed")
     check = relate.connect(str(target), read_only=True)
     try:
         source_count = int(check.execute("MATCH (s:Source) RETURN count(s) AS n").single()["n"])
@@ -65,17 +65,17 @@ def build(source: Path, target: Path) -> tuple[int, int]:
     finally:
         check.close()
     if source_count != len(slugs) or span_count != 0:
-        raise ValueError("demo graph contains unexpected nodes")
+        raise ValueError("graph contains unexpected nodes")
     return len(selected), source_count
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("graph.rl"))
-    parser.add_argument("--target", type=Path, default=Path("data/demo-graph.rl"))
+    parser.add_argument("--target", type=Path, default=Path("data/research-graph.rl"))
     args = parser.parse_args()
     versions, sources = build(args.source, args.target)
-    print(f"demo graph verified versions={versions} sources={sources} spans=0")
+    print(f"research graph verified versions={versions} sources={sources} spans=0")
 
 
 if __name__ == "__main__":

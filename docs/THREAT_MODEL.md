@@ -1,5 +1,9 @@
 # Threat model
 
+## Renamed graph artifact scope (2026-12-05)
+
+The neutral `research-graph.rl` filename must not be read as a claim that the committed file holds all live research state. Its contents remain the bounded public metadata selection, with no source spans, user records or credentials. The runtime graph remains private and derived from MongoDB.
+
 ## Relate wording boundary (2026-12-05)
 
 Marketing or submission copy about portability must not imply that the hosted single file survives a Render restart or that a small committed snapshot contains all live research records.
