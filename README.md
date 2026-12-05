@@ -2,6 +2,16 @@
 
 This repository implements part of the research operating system defined in [SPEC.md](SPEC.md). The 2026-12-03 architecture override sets MongoDB as authoritative operational storage, RelateDB as the mandatory scientific graph, and Google Drive as the preferred artifact archive. Relate runs in **single-file mode** at `graph.rl` locally and `/app/.local/graph.rl` in the Render container; the Render file is ephemeral and rebuilt from MongoDB after a cold start. The working discovery API below still uses PostgreSQL and is a **legacy migration source**, not the accepted target deployment. Model and worker output remains untrusted input. See [docs/STATUS.md](docs/STATUS.md) for exact capabilities and gaps.
 
+## Saved Relate graph for judges
+
+The repository includes [data/demo-graph.rl](data/demo-graph.rl), a **single-file Relate snapshot** with 12 real publication-version metadata nodes, six source nodes and their `OBSERVED_IN` relationships. It contains no PDF text, user records, credentials, verified scientific claims or experiment results. Query it without a running service:
+
+```sh
+relate query "MATCH (p:PublicationVersion)-[:OBSERVED_IN]->(s:Source) RETURN p.title AS title, s.slug AS source ORDER BY title LIMIT 10" --database ./data/demo-graph.rl --read-only --mode envelope
+```
+
+The production/local `graph.rl` is gitignored; the Render graph is ephemeral and rebuilt from authoritative MongoDB state. To create a **new** metadata-only demo snapshot from an existing local graph, run `python -m scripts.build_demo_graph --source graph.rl --target data/new-demo.rl`. The exporter refuses to overwrite an existing target.
+
 ## Legacy discovery bootstrap (migration source)
 
 Prerequisites: Go 1.26.x and Docker with Compose. No cloud or model credentials are required.

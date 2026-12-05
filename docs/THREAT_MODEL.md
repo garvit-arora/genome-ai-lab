@@ -1,5 +1,9 @@
 # Threat model
 
+## Public graph snapshot scope (2026-12-05)
+
+The committed demo bundle exposes selected public paper titles, source URLs, observation timestamps, content hashes and an internal tenant identifier. It excludes PDF/source-span text, chat histories, user profiles, credentials and experiment artifacts. Treat it as public metadata; do not add private operational records or downloaded full text to the committed file. The exporter refuses to overwrite an existing output file, and the application does not load this snapshot in production.
+
 ## Single-file graph durability clarification (2026-12-05)
 
 Single-file mode does not make the Render Free graph durable. Restarts can remove the file and require Mongo replay. Never rely on the local `.rl` file as the sole source of scientific provenance or verified evidence.

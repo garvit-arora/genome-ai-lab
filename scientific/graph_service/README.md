@@ -2,6 +2,8 @@
 
 This service uses the official `relate-db==1.5.0` Python package in **single-file mode**. Local `graph.rl` is an ignored file. The Render preview uses `/app/.local/graph.rl`, which is ephemeral and rebuilt from MongoDB on cold start. The graph contains projected real Mongo observations and indexed source spans. Catalog observations remain `metadata_only`; source spans remain `source_text_observed`. Neither becomes verified evidence through projection.
 
+For a repository-included, metadata-only example, see [`data/demo-graph.rl`](../../data/demo-graph.rl). It is a separate, bounded snapshot for judges and is not mounted into the Render service.
+
 ## Setup and tests (Windows)
 
 ```powershell

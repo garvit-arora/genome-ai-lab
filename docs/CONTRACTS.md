@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Committed Relate demo artifact (2026-12-05)
+
+`data/demo-graph.rl` is a read-only judging artifact, not the runtime graph. It contains exactly 12 `PublicationVersion` and six `Source` nodes linked by `OBSERVED_IN`, with zero `SourceSpan` nodes. `scripts/build_demo_graph.py` reads an existing `.rl` source in read-only mode, selects at most two metadata-only versions per source, validates nonempty fields and HTTPS provenance, refuses an existing target, and verifies the new graph counts. The runtime continues to use ignored `graph.rl` or ephemeral `/app/.local/graph.rl` and authoritative MongoDB.
+
 ## Relate storage mode (2026-12-05)
 
 `RELATE_PATH` names a single `.rl` file (`graph.rl` locally, `/app/.local/graph.rl` on Render). It is a derived read model; the Render filesystem is ephemeral, and startup replay from tenant-scoped Mongo records is required before graph readiness is reported.

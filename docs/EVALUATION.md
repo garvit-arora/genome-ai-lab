@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Judge graph artifact check (2026-12-05)
+
+`relate --version` returned 1.5.0. A read-only ontology lookup returned null, so `db.schema.nodeTypeProperties()` and bounded label/source queries were used to inspect the local graph before export. `python -m scripts.build_demo_graph --source graph.rl --target data/demo-graph.rl` reported 12 publication versions, six sources and zero spans. A subsequent read-only CLI query of the saved file independently returned 12 `PublicationVersion` and six `Source` nodes, with real publication title/source rows. The file size is 57,344 bytes. The source operational graph was not modified. This establishes a queryable repository artifact, not production durability, paper-content indexing or scientific findings.
+
 ## Relate mode documentation check (2026-12-05)
 
 `graph.rl` in the local workspace was inspected as a file, not a directory; `scripts/render_start.py` configures `/app/.local/graph.rl`. The READMEs now call this single-file mode and explicitly distinguish Render's ephemeral file from persistent graph storage. No graph mutation or runtime benchmark was performed for this documentation edit.

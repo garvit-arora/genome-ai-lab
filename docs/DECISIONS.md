@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0054 — Ship a bounded metadata-only Relate artifact for judging (2026-12-05)
+
+Status: accepted for project submission; not a production store.
+
+Keep the authoritative Mongo-backed operational graph private and ignored. Commit a separate single-file Relate snapshot with a small sample of actual publication/source metadata, exact observed provenance and no source text or user data. The demo file gives judges a reproducible graph query without misrepresenting Render's ephemeral file as persistent. It must never serve as scientific evidence or replace startup replay.
+
 ## ADR-0053 — Describe the current Relate mode as a single file (2026-12-05)
 
 Status: documentation clarification.

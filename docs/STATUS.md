@@ -1,5 +1,10 @@
 # Engineering status
 
+## Checkpoint 52 — Repository-included Relate demo snapshot (2026-12-05)
+
+- The submission asked for a persistent store path judges can find in Git. The operational `graph.rl` is gitignored, and Render's `/app/.local/graph.rl` is ephemeral, so neither was an honest repo path. Added `data/demo-graph.rl`, a separate 57,344-byte single-file snapshot containing 12 real publication-version metadata nodes, six source nodes and `OBSERVED_IN` relationships selected from the local read-only graph. It contains zero source spans/PDF text and is not used by production. `scripts/build_demo_graph.py` recreates a new snapshot from an existing local graph without overwriting the target; README states the judge path and read-only query.
+- Verification: Relate v1.5.0; source ontology returned null, so schema and labels were inspected. The exporter reported `versions=12 sources=6 spans=0`. Read-only CLI queries of the new file returned 12 `PublicationVersion` and six `Source` nodes and real title/source rows. No scientific claims, independent verification or persistence on Render were established. Next product tasks remain those in Checkpoint 50.
+
 ## Checkpoint 51 — Relate storage mode clarified (2026-12-05)
 
 - Confirmed the local `graph.rl` is a single file, and the Render startup script sets `/app/.local/graph.rl`. Updated the root and graph-service READMEs to state **single-file mode** explicitly. Render's file remains ephemeral and is replayed from MongoDB; this edit adds no durability or graph feature. Verification was a filesystem type check and configuration read; no runtime test was needed for this documentation correction. Next deployment and research tasks remain in Checkpoint 50.
