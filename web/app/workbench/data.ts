@@ -43,6 +43,14 @@ export type DiscoverySummary = {
 
 export type DiscoveryDay = { day: string; papers: number; articles: number };
 
+const apiTimeoutMs = 12000;
+
+function reportAPIError(route: string, detail: string) {
+  // Paths only: never log query text, bearer tokens, response bodies or URLs.
+  const path = route.split("?", 1)[0];
+  console.warn("Research API read failed", { path, detail });
+}
+
 function apiOrigin(): URL | null {
   const origin = new URL(process.env.RESEARCH_API_ORIGIN || "http://127.0.0.1:8080");
   const local = origin.protocol === "http:" && ["127.0.0.1", "[::1]"].includes(origin.hostname);
@@ -54,29 +62,31 @@ function apiOrigin(): URL | null {
 export async function readObject<T>(route: `/v1/${string}`): Promise<T | null> {
   try {
     const origin = apiOrigin();
-    if (!origin) return null;
+    if (!origin) { reportAPIError(route, "origin_rejected"); return null; }
     const response = await fetch(new URL(route, origin), {
       headers: { Authorization: `Bearer ${process.env.RESEARCH_API_TOKEN || "local-dev-token"}` },
-      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(3000),
+      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(apiTimeoutMs),
     });
-    return response.ok ? await response.json() as T : null;
-  } catch { return null; }
+    if (!response.ok) { reportAPIError(route, `HTTP ${response.status}`); return null; }
+    return await response.json() as T;
+  } catch (error) { reportAPIError(route, error instanceof Error ? error.name : "unknown"); return null; }
 }
 
 export async function readList<T>(route: `/v1/${string}`): Promise<T[] | null> {
   try {
     const origin = apiOrigin();
-    if (!origin) return null;
+    if (!origin) { reportAPIError(route, "origin_rejected"); return null; }
     const response = await fetch(new URL(route, origin), {
       headers: { Authorization: `Bearer ${process.env.RESEARCH_API_TOKEN || "local-dev-token"}` },
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(apiTimeoutMs),
     });
-    if (!response.ok) return null;
+    if (!response.ok) { reportAPIError(route, `HTTP ${response.status}`); return null; }
     const records: unknown = await response.json();
     return Array.isArray(records) ? records as T[] : null;
-  } catch {
+  } catch (error) {
+    reportAPIError(route, error instanceof Error ? error.name : "unknown");
     return null;
   }
 }

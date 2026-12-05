@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Hosted read and model diagnostic contract (2026-12-05)
+
+`readObject` and `readList` enforce a 12-second private Go API deadline, return null on non-2xx/invalid response and log only the route path without query plus HTTP status or exception class. The client still receives a truthful unavailable state rather than fabricated catalog data. `/api/interaction` remains session and origin gated; its private graph chat call has a 30-second deadline and logs only path and safe failure category. Groq dispatch is allowed only for the configured free-tier account and approved GPT-OSS model IDs, with low reasoning effort and a 2,048-token completion cap. A provider failure yields no invented model answer.
+
 ## Hosted preview acceptance boundary (2026-12-05)
 
 HTTP 200 from `/api/health/live` proves the public Next process responds. HTTP 200 from `/api/health/ready` with `backend=true` and `graph=true` proves the Go and Python health endpoints responded at probe time. Neither response proves Firebase sign-in, provider inference, Drive upload, exact hourly execution or scientific validity. An unauthenticated dashboard request must redirect to login; a real signed-in browser test remains a separate acceptance check.

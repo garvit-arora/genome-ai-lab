@@ -67,6 +67,8 @@ class PaperChatTest(unittest.IsolatedAsyncioTestCase):
             os.environ["GROQ_ACCOUNT_TIER"] = "free"
             self.assertEqual(await answer_catalog("Hi", []), "Hello from Groq.")
             self.assertEqual(call.call_args.kwargs["model"], "groq/openai/gpt-oss-20b")
+            self.assertEqual(call.call_args.kwargs["reasoning_effort"], "low")
+            self.assertEqual(call.call_args.kwargs["max_completion_tokens"], 2048)
             os.environ["GROQ_CHAT_MODEL"] = "unapproved/paid"
             self.assertIsNone(await answer_catalog("Hi", []))
             self.assertEqual(call.await_count, 1)

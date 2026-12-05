@@ -48,6 +48,22 @@ func TestTimelineLiveReadOnly(t *testing.T) {
 		tenant = observed.TenantID
 	}
 	handler := NewReadHandler(store.Database(), tenant, "test-read-token")
+	summaryRequest := httptest.NewRequest(http.MethodGet, "/v1/discovery/summary", nil)
+	summaryRequest.Header.Set("Authorization", "Bearer test-read-token")
+	summaryResponse := httptest.NewRecorder()
+	summaryStarted := time.Now()
+	handler.ServeHTTP(summaryResponse, summaryRequest)
+	if summaryResponse.Code != http.StatusOK {
+		t.Fatalf("summary status = %d", summaryResponse.Code)
+	}
+	var summary struct {
+		Publications int `json:"publications"`
+		Versions     int `json:"versions"`
+	}
+	if err := json.Unmarshal(summaryResponse.Body.Bytes(), &summary); err != nil || summary.Publications < 1 || summary.Versions < summary.Publications {
+		t.Fatal("invalid live summary")
+	}
+	t.Logf("read-only summary publications=%d versions=%d duration=%s", summary.Publications, summary.Versions, time.Since(summaryStarted).Round(time.Millisecond))
 	request := httptest.NewRequest(http.MethodGet, "/v1/discovery/timeline", nil)
 	request.Header.Set("Authorization", "Bearer test-read-token")
 	response := httptest.NewRecorder()

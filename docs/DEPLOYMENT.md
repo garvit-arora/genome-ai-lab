@@ -2,6 +2,8 @@
 
 The first Render build failed because its Go stage omitted the imported `migrations` package. `Dockerfile.render` now includes it; a later owner-supplied log showed successful image export and service launch at `https://genome-ai-lab.onrender.com`. Public live health and several pages returned 200. Readiness initially returned 503 during Relate replay, then returned 200 with `backend=true, graph=true` after several minutes. An unauthenticated dashboard request redirected to login. Authenticated login, AI answering, hosted Drive archive and sustained hourly scheduling still need live checks. Rotate the Groq key exposed in the owner's IDE context and replace the Render secret.
 
+If the dashboard shows “Dashboard data unavailable,” check `/api/health/ready` first, then Render runtime logs for `Research API read failed`. The log contains only the route path and status or exception class. If chat says AI is unavailable, confirm graph readiness and inspect `Graph chat unavailable` or `chat model unavailable` categories; the latter reports configuration, completion limit or numeric provider status without logging credentials. A passing health endpoint alone does not prove a Groq reply. Rotate the exposed Groq key before retrying live inference.
+
 Run `python scripts/release_preflight.py` from the repository root before a public release. It is an offline, read-only **necessary-condition** check; a pass is not a security review or a live deployment test. It never prints credentials or Git remote URLs. A nonzero exit means the full product must not be advertised as production ready.
 
 ## Free Render preview topology (prepared, not deployed)

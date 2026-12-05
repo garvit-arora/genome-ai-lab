@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0052 — Bound slow hosted reads and expose safe provider failure categories (2026-12-05)
+
+Status: implemented; hosted acceptance pending.
+
+The bundled Free instance can be slow or rebuilding. Private Next-to-Go catalog reads have a 12-second deadline, rather than the former 3 seconds, and report only route path and safe status/class to server logs. Model dispatch remains bounded and free-tier gated; Groq GPT-OSS uses low reasoning effort and 2,048 maximum completion tokens to leave room for a visible answer. Do not log user prompts, source passages, keys or provider exception messages. A healthy readiness probe cannot establish model-key validity or successful inference.
+
 ## ADR-0051 — Keep documentation pushes from restarting the Free preview (2026-12-05)
 
 Status: accepted for the deployment record only.

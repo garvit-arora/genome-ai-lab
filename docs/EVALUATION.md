@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Dashboard and AI availability correction (2026-12-05)
+
+The live site readiness probe was first 503 (`backend=true`, `graph=false`) and later 200 (`backend=true`, `graph=true`) during the owner's reported dashboard/chat failures. A read-only Atlas handler test measured summary at 417 ms and returned 4,995 publications and 7,069 versions; it also passed 14-day timeline and 50-item review checks. This local timing does not prove the cause of Render's intermittent 3-second request failure. Targeted Go discovery tests, 18 Python graph tests, Next typecheck and production build passed after raising the private read deadline and adding sanitized diagnostics. Groq tests assert low reasoning effort and a 2,048-token completion cap; they mock the provider and are not a live Groq answer. No authenticated hosted request or revised-image deployment has yet been observed.
+
 ## First hosted response (2026-12-05)
 
 Owner-supplied Render logs showed successful image export and service deployment after the Dockerfile correction. Direct HTTP probes of the supplied hostname returned 200 for live health, landing, login, news, sources and research routes. Readiness first returned 503 with `backend=true, graph=false`; runtime logs showed Mongo-backed graph replay progress through 5,500 versions. A later readiness probe returned 200 with both backend and graph true. An unauthenticated `/dashboard` HEAD request redirected 307 to `/login`. Backend runtime logs showed one early graph projection cycle incomplete during replay and a bounded archive cycle with `archived=0`, `failed=0`, `blocked_by_budget=true`. These are hosted HTTP and log observations, not an authenticated workflow or scientific result. No hosted AI answer, Drive upload, exact hourly scheduler run, full graph version count, memory peak or cold-restart repeatability has been measured.

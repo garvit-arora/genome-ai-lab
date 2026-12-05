@@ -76,22 +76,32 @@ async def _alternate_completion(provider: str, messages: list[dict]) -> str | No
         # Groq's model IDs are shared by free and billable account tiers.
         # Operators must keep this key in a Free-plan organization.
         if not key or os.environ.get("GROQ_ACCOUNT_TIER", "") != "free" or model not in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}:
+            print("chat model unavailable provider=groq reason=configuration", flush=True)
             return None
-        options = {"model": "groq/" + model, "api_key": key}
+        # GPT-OSS spends completion tokens on reasoning. A 1,000-token cap
+        # with default effort can end before producing a visible answer.
+        options = {"model": "groq/" + model, "api_key": key, "reasoning_effort": "low"}
     else:
         return None
     try:
         async with _model_slots:
             response = await litellm.acompletion(
-                **options, messages=messages, max_completion_tokens=1000,
+                **options, messages=messages, max_completion_tokens=2048 if provider == "groq" else 1000,
                 temperature=0.2, num_retries=0, timeout=25,
             )
         answer = response.choices[0].message.content
         if getattr(response.choices[0], "finish_reason", None) == "length":
+            print(f"chat model unavailable provider={provider} reason=completion_limit", flush=True)
             return None
-        return answer.strip() if isinstance(answer, str) and answer.strip() and len(answer) <= 5000 else None
-    except Exception:
+        if isinstance(answer, str) and answer.strip() and len(answer) <= 5000:
+            return answer.strip()
+        print(f"chat model unavailable provider={provider} reason=empty_or_oversize", flush=True)
+        return None
+    except Exception as exc:
         # Provider exceptions can include credentials or submitted text.
+        status = getattr(exc, "status_code", None)
+        safe_status = status if isinstance(status, int) and 400 <= status <= 599 else "none"
+        print(f"chat model unavailable provider={provider} reason=provider_error status={safe_status}", flush=True)
         return None
 
 

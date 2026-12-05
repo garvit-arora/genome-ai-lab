@@ -1,5 +1,9 @@
 # Threat model
 
+## Hosted failure diagnostics and model output limits (2026-12-05)
+
+Operational logs must not contain Mongo URIs, bearer tokens, Groq keys, user questions, catalog search text, provider exception messages or source passages. New diagnostics report only static route path, HTTP status, exception class and bounded provider failure category. The 12-second Go read deadline can tie up a Next worker longer on Atlas trouble; it does not bypass auth or change backend read permissions. The larger Groq completion cap increases possible free-tier token use per admitted call, while the existing Mongo daily attempt gate remains. Confirm account tier and rotate the exposed key before hosted model tests; never infer paid authorization from key presence.
+
 ## Hosted Free recovery observation (2026-12-05)
 
 The first observed public health probe passed before the graph completed replay. Public landing pages can therefore look available while graph-backed chat is not. Use ready health for operational alerting and do not expose an empty graph as completed research. Initial runtime logs reported a graph projection retry while replay was in progress; eventual 200 readiness does not prove the outbox has fully reconciled. The archive scheduler hit its configured rolling budget and uploaded nothing in that run. A Free instance restart can repeat this long degraded window.

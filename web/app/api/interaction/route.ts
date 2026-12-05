@@ -53,13 +53,15 @@ async function privateModelReply(path: "/v1/chat/paper" | "/v1/chat/catalog", pa
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ ...payload, request_id: requestID, ...(path === "/v1/chat/paper" ? { tenant_id: tenant } : {}) }),
     });
-    if (!response.ok) return null;
+    if (!response.ok) { console.warn("Graph chat unavailable", { path, status: response.status }); return null; }
     const data = await response.json() as { request_id?: unknown; answer?: unknown; scope?: unknown };
-    if (data.request_id !== requestID) return null;
+    if (data.request_id !== requestID) { console.warn("Graph chat unavailable", { path, reason: "reply_identity" }); return null; }
     const scope = typeof data.scope === "string" ? data.scope : undefined;
     if (typeof data.answer === "string" && data.answer.trim() && data.answer.length <= 5000) return { answer: data.answer.trim(), scope };
-    return path === "/v1/chat/paper" && data.answer === null && ["source_explanation", "abstract_explanation", "source_lookup"].includes(scope || "") ? { answer: "", scope } : null;
-  } catch { return null; }
+    if (path === "/v1/chat/paper" && data.answer === null && ["source_explanation", "abstract_explanation", "source_lookup"].includes(scope || "")) return { answer: "", scope };
+    console.warn("Graph chat unavailable", { path, reason: "empty_or_invalid_answer" });
+    return null;
+  } catch (error) { console.warn("Graph chat unavailable", { path, reason: error instanceof Error ? error.name : "unknown" }); return null; }
 }
 
 export async function GET(request: NextRequest) {
