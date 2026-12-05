@@ -1,5 +1,11 @@
 # Engineering status
 
+## Checkpoint 56 — Submission checklist audit (2026-12-05)
+
+- Anonymous GitHub checks returned HTTP 200 for the repository, GitHub API and raw README; the API reported `private=false` on `main`. Anonymous download of `data/research-graph.rl` returned HTTP 200 and 57,344 bytes. The README now states Relate's single-file mode, why it fits, actual Python/FastAPI integration, and clone/install/read-only query commands without Mongo, Firebase or paid credentials. Corrected stale deployment/review-queue wording and branded the heading Genome AI Labs.
+- Relate v1.5.0 queried the committed file and returned real publication-to-source rows. Three Python tests for transactional projections, tenant boundary, source-span replay and authenticated FastAPI reads passed. Added `docs/DEMO_VIDEO.md` with a 90-second screen-share script. **No video recording or URL has been verified**, so the 1–2-minute video submission requirement remains open. The committed graph is a bounded metadata snapshot, not the complete hosted graph or verified science.
+- Next: record a genuine 1–2-minute screen share showing anonymous clone/query and the live interface; verify its duration and attach the video URL to the submission. A clean anonymous clone-and-query check of the latest README commit is also pending until push.
+
 ## Checkpoint 55 — Research graph artifact rename (2026-12-05)
 
 - Renamed the committed metadata-only Relate file from `data/demo-graph.rl` to `data/research-graph.rl` and the exporter to `scripts/build_research_graph.py` at the owner's request. Updated root/subsystem README links and read-only query, and changed the exporter's default path. The stored graph contents and its separation from the live Render graph did not change. Historical checkpoints below retain the prior filename as a record of what existed then.

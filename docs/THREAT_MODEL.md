@@ -1,5 +1,9 @@
 # Threat model
 
+## Anonymous judge access (2026-12-05)
+
+The repository and bounded graph snapshot are publicly downloadable. Keep `.env`, OAuth refresh tokens, provider keys, user data and unlicensed PDF text out of Git and the video. The README's credential-free graph path deliberately avoids requiring access to the production database or private graph service. Public access to the sample graph does not authorize queries against live tenant data.
+
 ## Renamed graph artifact scope (2026-12-05)
 
 The neutral `research-graph.rl` filename must not be read as a claim that the committed file holds all live research state. Its contents remain the bounded public metadata selection, with no source spans, user records or credentials. The runtime graph remains private and derived from MongoDB.

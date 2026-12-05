@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0058 — Make the committed graph independently inspectable (2026-12-05)
+
+Status: accepted for submission readiness.
+
+Put a clone-and-query path before secret-dependent setup in the README. The public graph snapshot and read-only CLI command must work without MongoDB, Firebase, Groq or Render access. Link the actual Relate store, API and rebuild code so the submission demonstrates an executable integration. A video script is preparation only; submission must use a real recording of the running system.
+
 ## ADR-0057 — Use a neutral name for the committed graph snapshot (2026-12-05)
 
 Status: accepted; filename only.

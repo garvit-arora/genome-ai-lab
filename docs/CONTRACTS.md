@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Judge reproduction path (2026-12-05)
+
+An anonymous clone of `main` must contain `data/research-graph.rl` and a README command `relate query ... --database ./data/research-graph.rl --read-only --mode envelope`. The file requires Relate CLI v1.5.0 but no service secrets. README's “How it uses Relate” must describe single-file mode, portability, the real Python/FastAPI runtime path and MongoDB's authoritative role. The video must be an actual 1–2-minute recording before submission; the 90-second script alone is not evidence.
+
 ## Current repository Relate path (2026-12-05)
 
 The committed, read-only graph artifact is now `data/research-graph.rl`; the former `data/demo-graph.rl` path no longer exists in the current tree. `scripts/build_research_graph.py` creates a new metadata-only snapshot at that path by default and refuses to overwrite an existing target. Earlier path references below document historical checkpoints.

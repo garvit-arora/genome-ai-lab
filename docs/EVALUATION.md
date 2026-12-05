@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Public submission audit (2026-12-05)
+
+Unauthenticated requests to the GitHub repository, API and raw README returned 200; the API reported `private=false` and default branch `main`. The committed `.rl` downloaded anonymously with 57,344 bytes. Relate v1.5.0 returned bounded real paper/source rows from that file. `python -m unittest scientific.graph_service.test_store scientific.graph_service.test_app -v` passed three tests using real Relate, including projection replay and an authenticated FastAPI graph read. `git diff --check` passed. A 90-second script was written, but no video was recorded or duration measured. A clean-clone test of the newly edited README is pending push.
+
 ## Research graph artifact rename (2026-12-05)
 
 The committed Relate snapshot and exporter were renamed without changing graph content. A read-only query at `data/research-graph.rl` returned 12 `OBSERVED_IN` relationships; SHA-256 matched the prior file (`AA732C5775F6B51C49E8FCD80703ED44AC5DDA988DEB52A77831BB731962D47F`). The old path is absent, Python exporter compilation and Git whitespace check passed. No graph writes, model calls, hosted deployment or scientific tests were involved.
