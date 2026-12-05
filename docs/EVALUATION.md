@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Social preview metadata check (2026-12-05)
+
+The owner-provided PNG was visually inspected and measured at 1893×942 pixels and 136,202 bytes. `npm.cmd run typecheck` and `npm.cmd run build` both exited 0. The generated `.next/server/app/index.html` contains `og:image` and `twitter:image` with the absolute `/image.png` URL, dimensions and `summary_large_image`. This is a local build check; live HTTP retrieval and Discord card rendering were not measured before deployment.
+
 ## Project video link (2026-12-05)
 
 The owner supplied `https://youtu.be/UkeXwGhJWvw`, now linked in the README. A direct YouTube request could not connect from this environment, and the web fetch did not expose the video. Video duration and playback were not measured; they remain manual submission checks. No code test was needed for this Markdown link; `git diff --check` was run.

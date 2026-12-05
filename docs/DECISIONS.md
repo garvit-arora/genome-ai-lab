@@ -1,5 +1,9 @@
 # Architectural decisions
 
+## ADR-0060 — Publish explicit social preview metadata (2026-12-05)
+
+Status: accepted UI metadata change. Use the owner-supplied public screenshot at `/image.png` as the Open Graph and Twitter large-card preview, with the Render origin as `metadataBase`. Define these tags in the Next.js root layout so public routes inherit them. A favicon alone is insufficient for social link cards.
+
 ## ADR-0059 — Link the owner-supplied project video (2026-12-05)
 
 Status: documentation update. Put the direct YouTube link near the top of the README so judges can find it alongside the clone-and-query path. Do not imply that duration or playback was verified when YouTube is inaccessible from the working environment.

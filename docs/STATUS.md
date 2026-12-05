@@ -1,5 +1,9 @@
 # Engineering status
 
+## Checkpoint 58 — Social preview image (2026-12-05)
+
+- Added the owner-provided `web/public/image.png` (1893×942, 136,202 bytes) and absolute Open Graph/Twitter image metadata in `web/app/layout.tsx` for `https://genome-ai-lab.onrender.com/image.png`. Visually inspected the supplied screenshot before use. `npm.cmd run typecheck` and `npm.cmd run build` passed; generated landing HTML contains the expected `og:image`, dimensions, alt text and `twitter:card`/`twitter:image` tags. This verifies the local build, not Discord's cache or the deployed image. Next: confirm the deployed image returns 200 after Render rebuild and re-share the URL to refresh its preview.
+
 ## Checkpoint 57 — Project video linked (2026-12-05)
 
 - Added the owner-supplied YouTube URL to the README: `https://youtu.be/UkeXwGhJWvw`. The URL is supplied by the owner; YouTube could not be reached from this environment, so playback, content and duration are unverified. The 1–2-minute submission duration gate still requires a manual check. No runtime code or graph data changed.

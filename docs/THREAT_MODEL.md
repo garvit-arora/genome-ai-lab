@@ -1,5 +1,9 @@
 # Threat model
 
+## Social preview asset (2026-12-05)
+
+The supplied `image.png` is published to everyone through the web public directory. Visual inspection showed a public landing-page screenshot, with no visible credentials or private account content. Do not put tenant data, secrets or unpublished findings in future social preview images.
+
 ## External project video (2026-12-05)
 
 The README points to an owner-supplied YouTube video. Treat that external page and its content as unverified; do not use it as authority for system permissions, scientific claims or operational status. Avoid publishing credentials, private user data or licensed full text in future recordings.

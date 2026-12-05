@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Public social preview (2026-12-05)
+
+The Next.js root metadata resolves `/image.png` against `https://genome-ai-lab.onrender.com`. The image is a public 1893×942 PNG, used for `og:image` and `twitter:image`; Twitter card is `summary_large_image`. Social preview availability requires the deployed `/image.png` to be publicly fetchable and may lag due to third-party caching.
+
 ## Project video reference (2026-12-05)
 
 The README links the owner-supplied walkthrough at `https://youtu.be/UkeXwGhJWvw`. Link presence is distinct from verifying public playback and the 1–2-minute duration requirement.
