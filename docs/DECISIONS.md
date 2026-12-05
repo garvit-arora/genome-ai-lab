@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0056 — Describe the storage choice by its operational role (2026-12-05)
+
+Status: wording clarification.
+
+Explain single-file mode through portability and inspection of provenance relationships. Keep the separate judging artifact's limited scope explicit where its contents are described; do not imply it is the full live graph or that Render storage is durable.
+
 ## ADR-0055 — State the single-file rationale without a durability claim (2026-12-05)
 
 Status: documentation clarification of ADR-0053 and ADR-0054.

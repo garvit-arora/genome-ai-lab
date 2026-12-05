@@ -1,5 +1,9 @@
 # Engineering status
 
+## Checkpoint 54 — Public Relate rationale wording (2026-12-05)
+
+- Removed “demo” from the README's “How it uses Relate” mode rationale at the owner's request. The section now states that a single `.rl` file keeps provenance relationships portable and inspectable, while MongoDB remains authoritative and the hosted graph is rebuilt after a cold start. The committed bounded judging artifact and its exact scope remain separately documented; no runtime code or data changed. Verification: Git whitespace check.
+
 ## Checkpoint 53 — Submission rationale aligned with README (2026-12-05)
 
 - Added an explicit “How it uses Relate” section to `README.md`: the graph holds publication/source provenance, single-file mode makes a bounded snapshot easy to inspect and share, and MongoDB remains authoritative because the Render file is ephemeral. This is a documentation-only change; `data/demo-graph.rl` remains the committed judge artifact. Verification: README wording and Git whitespace check. No runtime behavior changed.

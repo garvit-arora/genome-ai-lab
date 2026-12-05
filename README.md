@@ -4,7 +4,7 @@ This repository implements part of the research operating system defined in [SPE
 
 ## How it uses Relate
 
-Relate stores publication versions, sources and provenance-linked source spans as a graph for bounded research context and read-only queries. We chose **single-file mode** because one `.rl` file is easy to inspect and share as a reproducible demo artifact; MongoDB remains authoritative, and the ephemeral Render graph is rebuilt from it after a cold start.
+Relate stores publication versions, sources and provenance-linked source spans as a graph for bounded research context and read-only queries. We chose **single-file mode** because one `.rl` file keeps those relationships portable and easy to inspect; MongoDB remains authoritative, and the hosted graph is rebuilt from it after a cold start.
 
 ## Saved Relate graph for judges
 

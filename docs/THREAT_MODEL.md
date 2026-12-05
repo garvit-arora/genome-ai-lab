@@ -1,5 +1,9 @@
 # Threat model
 
+## Relate wording boundary (2026-12-05)
+
+Marketing or submission copy about portability must not imply that the hosted single file survives a Render restart or that a small committed snapshot contains all live research records.
+
 ## Public mode description (2026-12-05)
 
 The submission's portability rationale must not imply that a copied graph snapshot contains private operational state or that Render Free retains the graph. The committed sample remains metadata-only and the live graph remains derived from MongoDB.

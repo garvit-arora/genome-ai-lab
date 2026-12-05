@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Public Relate rationale (2026-12-05)
+
+The mode rationale may say a single `.rl` file makes graph relationships portable and inspectable. It must continue to say MongoDB is authoritative and the hosted file is rebuilt after a cold start.
+
 ## Submission wording for Relate mode (2026-12-05)
 
 “Single file” refers to a `.rl` graph bundle, including the committed `data/demo-graph.rl`. The submission must not describe the hosted file as permanent or the demo snapshot as the full production graph.

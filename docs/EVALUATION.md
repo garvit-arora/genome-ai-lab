@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## Relate rationale copy edit (2026-12-05)
+
+The README mode rationale was changed to describe portability and inspection without “demo.” This was a documentation edit only; no Relate query, graph write, deployment or scientific test was run.
+
 ## README submission consistency (2026-12-05)
 
 The README now has an explicit “How it uses Relate” section matching the single-file choice and the judge artifact path. This was a text consistency update only; no new graph, experiment or hosted runtime test was run.
