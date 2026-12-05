@@ -2,7 +2,7 @@
 
 ## Checkpoint 58 — Social preview image (2026-12-05)
 
-- Added the owner-provided `web/public/image.png` (1893×942, 136,202 bytes) and absolute Open Graph/Twitter image metadata in `web/app/layout.tsx` for `https://genome-ai-lab.onrender.com/image.png`. Visually inspected the supplied screenshot before use. `npm.cmd run typecheck` and `npm.cmd run build` passed; generated landing HTML contains the expected `og:image`, dimensions, alt text and `twitter:card`/`twitter:image` tags. This verifies the local build, not Discord's cache or the deployed image. Next: confirm the deployed image returns 200 after Render rebuild and re-share the URL to refresh its preview.
+- Added the owner-provided `web/public/image.png` (1893×942, 136,202 bytes) and absolute Open Graph/Twitter image metadata in `web/app/layout.tsx` for `https://genome-ai-lab.onrender.com/image.png`. Visually inspected the supplied screenshot before use. `npm.cmd run typecheck` and `npm.cmd run build` passed; generated landing HTML contains the expected `og:image`, dimensions, alt text and `twitter:card`/`twitter:image` tags. After deployment, the public landing HTML contained `og:image` and `/image.png` returned HTTP 200, `image/png`, 136,202 bytes. Discord's cached card itself remains unverified; re-share the URL to check it.
 
 ## Checkpoint 57 — Project video linked (2026-12-05)
 

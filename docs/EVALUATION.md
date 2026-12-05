@@ -2,7 +2,7 @@
 
 ## Social preview metadata check (2026-12-05)
 
-The owner-provided PNG was visually inspected and measured at 1893×942 pixels and 136,202 bytes. `npm.cmd run typecheck` and `npm.cmd run build` both exited 0. The generated `.next/server/app/index.html` contains `og:image` and `twitter:image` with the absolute `/image.png` URL, dimensions and `summary_large_image`. This is a local build check; live HTTP retrieval and Discord card rendering were not measured before deployment.
+The owner-provided PNG was visually inspected and measured at 1893×942 pixels and 136,202 bytes. `npm.cmd run typecheck` and `npm.cmd run build` both exited 0. The generated `.next/server/app/index.html` contains `og:image` and `twitter:image` with the absolute `/image.png` URL, dimensions and `summary_large_image`. The first live probe still saw old HTML and a 404 for `/image.png`; after Render updated, the public landing HTML contained `og:image` and `/image.png` returned HTTP 200, `image/png`, 136,202 bytes. Discord card rendering and cache refresh were not measured.
 
 ## Project video link (2026-12-05)
 
