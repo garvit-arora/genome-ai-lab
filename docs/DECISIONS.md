@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## ADR-0055 — State the single-file rationale without a durability claim (2026-12-05)
+
+Status: documentation clarification of ADR-0053 and ADR-0054.
+
+Single-file mode supports portable inspection of a bounded graph snapshot. It does not make Render Free storage durable; keep MongoDB as the authority and rebuild the hosted read model after cold starts. Use this distinction consistently in the submission and README.
+
 ## ADR-0054 — Ship a bounded metadata-only Relate artifact for judging (2026-12-05)
 
 Status: accepted for project submission; not a production store.

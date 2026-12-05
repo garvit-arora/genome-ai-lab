@@ -1,5 +1,9 @@
 # Engineering status
 
+## Checkpoint 53 — Submission rationale aligned with README (2026-12-05)
+
+- Added an explicit “How it uses Relate” section to `README.md`: the graph holds publication/source provenance, single-file mode makes a bounded snapshot easy to inspect and share, and MongoDB remains authoritative because the Render file is ephemeral. This is a documentation-only change; `data/demo-graph.rl` remains the committed judge artifact. Verification: README wording and Git whitespace check. No runtime behavior changed.
+
 ## Checkpoint 52 — Repository-included Relate demo snapshot (2026-12-05)
 
 - The submission asked for a persistent store path judges can find in Git. The operational `graph.rl` is gitignored, and Render's `/app/.local/graph.rl` is ephemeral, so neither was an honest repo path. Added `data/demo-graph.rl`, a separate 57,344-byte single-file snapshot containing 12 real publication-version metadata nodes, six source nodes and `OBSERVED_IN` relationships selected from the local read-only graph. It contains zero source spans/PDF text and is not used by production. `scripts/build_demo_graph.py` recreates a new snapshot from an existing local graph without overwriting the target; README states the judge path and read-only query.

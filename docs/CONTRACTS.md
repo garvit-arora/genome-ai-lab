@@ -1,5 +1,9 @@
 # Contracts and invariants
 
+## Submission wording for Relate mode (2026-12-05)
+
+“Single file” refers to a `.rl` graph bundle, including the committed `data/demo-graph.rl`. The submission must not describe the hosted file as permanent or the demo snapshot as the full production graph.
+
 ## Committed Relate demo artifact (2026-12-05)
 
 `data/demo-graph.rl` is a read-only judging artifact, not the runtime graph. It contains exactly 12 `PublicationVersion` and six `Source` nodes linked by `OBSERVED_IN`, with zero `SourceSpan` nodes. `scripts/build_demo_graph.py` reads an existing `.rl` source in read-only mode, selects at most two metadata-only versions per source, validates nonempty fields and HTTPS provenance, refuses an existing target, and verifies the new graph counts. The runtime continues to use ignored `graph.rl` or ephemeral `/app/.local/graph.rl` and authoritative MongoDB.

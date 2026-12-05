@@ -1,5 +1,9 @@
 # Evaluation protocol and record
 
+## README submission consistency (2026-12-05)
+
+The README now has an explicit “How it uses Relate” section matching the single-file choice and the judge artifact path. This was a text consistency update only; no new graph, experiment or hosted runtime test was run.
+
 ## Judge graph artifact check (2026-12-05)
 
 `relate --version` returned 1.5.0. A read-only ontology lookup returned null, so `db.schema.nodeTypeProperties()` and bounded label/source queries were used to inspect the local graph before export. `python -m scripts.build_demo_graph --source graph.rl --target data/demo-graph.rl` reported 12 publication versions, six sources and zero spans. A subsequent read-only CLI query of the saved file independently returned 12 `PublicationVersion` and six `Source` nodes, with real publication title/source rows. The file size is 57,344 bytes. The source operational graph was not modified. This establishes a queryable repository artifact, not production durability, paper-content indexing or scientific findings.
